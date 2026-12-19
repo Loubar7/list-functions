@@ -11,7 +11,21 @@ package exercises
 //
 // TODO
 func EANCheckDigit(digits []int) int {
-	return 0
+	i := 0
+	summe := 0
+	prüfziffer := 0
+	for i < len(digits) {
+		if i%2 == 0 {
+			summe += digits[i]
+		} else {
+			summe += digits[i] * 3
+		}
+		i++
+	}
+	for (summe+prüfziffer)%10 != 0 {
+		prüfziffer++
+	}
+	return prüfziffer
 }
 
 // IsValidEAN erwartet die Ziffern einer EAN-13 und liefert `true`,
@@ -19,5 +33,13 @@ func EANCheckDigit(digits []int) int {
 //
 // TODO
 func IsValidEAN(digits []int) bool {
+
+	if len(digits) < 13 {
+		return false
+	}
+	if EANCheckDigit(digits[:len(digits)-1]) == digits[len(digits)-1] {
+		return true
+	}
 	return false
+
 }

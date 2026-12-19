@@ -7,5 +7,37 @@ package exercises
 //
 // TODO
 func Digits(code string) []int {
-	return []int{}
+	i := 0
+	ISBN := []int{}
+	faktor := 10
+	summe := 0
+	prüfziffer := 0
+	if len(code) == 0 {
+		return ISBN
+	}
+	for i < len(code) {
+		if code[i] >= '0' && code[i] <= '9' {
+			ISBN = append(ISBN, int(code[i])-'0')
+		}
+		i++
+	}
+	if code[len(code)-1] < '0' || code[len(code)-1] > '9' {
+		if code[len(code)-1] == 'X' {
+			ISBN = append(ISBN, 10)
+		} else if code[len(code)-1] == 'x' {
+			i = 0
+			for i < len(ISBN) {
+				summe = summe + (int(ISBN[i]))*faktor
+				faktor--
+				i++
+			}
+			for (summe+prüfziffer)%11 != 0 {
+				prüfziffer++
+			}
+			ISBN = append(ISBN, prüfziffer)
+		}
+	}
+
+	return ISBN
+
 }

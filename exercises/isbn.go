@@ -1,5 +1,7 @@
 package exercises
 
+import "strconv"
+
 // ISBN10CheckDigit erwartet die ersten `9` Ziffern einer ISBN-10
 // und liefert die Prüfziffer, die als 10. Ziffer folgt.
 //
@@ -10,7 +12,13 @@ package exercises
 //
 // TODO
 func ISBN10CheckDigit(digits []int) int {
-	return 0
+	slice := ""
+	for i := range digits {
+		slice += strconv.Itoa(digits[i])
+		i++
+	}
+	slice += "x"
+	return Digits(slice)[len(slice)-1]
 }
 
 // IsValidISBN10 erwartet die Ziffern einer ISBN-10, mit `10` für
@@ -19,5 +27,11 @@ func ISBN10CheckDigit(digits []int) int {
 //
 // TODO
 func IsValidISBN10(digits []int) bool {
+	if len(digits) < 10 {
+		return false
+	}
+	if ISBN10CheckDigit(digits[:len(digits)-1]) == digits[len(digits)-1] {
+		return true
+	}
 	return false
 }
